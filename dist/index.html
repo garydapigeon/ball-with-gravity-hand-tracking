@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffdf58">
+<title>Fingertip Balance · Daily dexterity game</title>
+<link rel="stylesheet" href="./style.css?v=worlds">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Fingertip<br>Balance</div>
+  <nav aria-label="Game mode"><button id="daily-tab" aria-pressed="true">Daily</button><button id="practice-tab" aria-pressed="false">Practice</button></nav>
+  <div class="tools"><button id="expand" aria-label="Fullscreen" title="Fullscreen" hidden>⛶</button><button id="mute" aria-label="Sound" title="Sound"></button><button id="help" aria-label="How to play" title="How to play"></button><button id="settings" aria-label="Settings" title="Settings"></button></div>
+</header>
+<main>
+  <div class="heading">
+    <div><div class="kicker" id="course-date"></div><h1 id="course-name"></h1></div>
+    <div id="objective"></div>
+    <div class="score">
+      <div id="daily-status"><span id="attempt-label"></span><div id="attempt-marks" aria-hidden="true"></div></div>
+      <div id="practice-status" hidden>COURSE<select id="course-select"><option value="">Today’s course</option></select></div>
+      <div class="clock"><span>TIME</span><strong id="time">0.0<small>s</small></strong></div>
+    </div>
+  </div>
+  <section id="recap" hidden aria-live="polite"><div><strong id="outcome"></strong><div id="record"></div></div><button id="practice-now">Play Practice</button></section>
+  <div class="field"><div class="board">
+    <div id="stage" class="stage">
+      <video id="video" playsinline muted hidden></video>
+      <canvas id="arena" aria-label="Guide the ball from the left platform to the checkered goal. Avoid red spikes."></canvas>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </div>
+  </div>
+  <div class="bar">
+    <div class="view" role="group" aria-label="Tracking display"><button id="scenery">Themed</button><button id="feed">Camera</button></div>
+    <div class="actions">
+      <button id="camera" class="primary"><span id="camera-label">Play with camera</span></button>
+      <button id="manual">Keyboard / touch</button>
+      <button id="pause" hidden>Pause</button><button id="exit" hidden>End run</button>
+      <button id="next" hidden></button>
+    </div>
+  </div>
+  <div id="manual-controls" hidden><button id="tilt-left">Tilt left</button><button id="tilt-right">Tilt right</button><button id="narrow">Narrow</button><button id="toss">Toss</button></div>
+  <div class="info"><p id="helper" aria-live="polite"></p><p id="reset"></p></div>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+  <button id="close" aria-label="Close">×</button><h2 id="panel-title"></h2>
+  <section id="preferences" hidden>
+    <div class="setting">Tracking view<select id="display"><option value="theme">Themed</option><option value="camera">Camera</option></select></div>
+    <div class="setting">Scenery<select id="theme"><option value="auto">Match course</option><option value="summit">High Alps</option><option value="desert">Red Mesa</option><option value="night">Moon Bay</option></select></div>
+    <label>Sound effects<input type="checkbox" id="sound"></label>
+    <label>Volume<input type="range" min="0" max="100" id="volume"></label>
+    <label>Reduced motion<input type="checkbox" id="reduce"></label>
+    <p>Both views use your camera for local hand tracking. Themed view hides the video. Camera view shows it behind the course. Video stays on this device.</p>
+  </section>
+  <section id="instructions" hidden>
+    <p><b>Guide the ball into the checkered goal.</b> Touching spikes with the ball or any part of the platform ends your run.</p>
+    <p id="course-tip"></p>
+    <p>Match your index fingers to the rings. Move them together to carry the ball, raise one to roll it, or flick both up to toss it.</p>
+    <p>Use WASD or drag to move. Tilt with ← →, resize with Q/E, and toss with ↑. On touchscreens, use the buttons below the board.</p>
+    <p>Each daily run uses one of three attempts at launch. Results stay in this browser. Practice is unlimited.</p>
+    <button id="lesson">Try balancing for free</button>
+  </section>
+  <section id="permission" hidden><p id="privacy"></p><button id="allow" class="primary">Enable camera</button><button id="fallback">Use keyboard or touch</button></section>
+  <section id="results" hidden><p id="summary"></p><div class="result-actions"><button id="again" class="primary"></button><button id="copy">Share result</button></div><p id="copied" role="status"></p></section>
+</dialog>
+<script type="module" src="./game.mjs?v=worlds"></script>
+</body></html>
